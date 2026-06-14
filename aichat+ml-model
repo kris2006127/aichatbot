@@ -1,0 +1,135 @@
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+
+# =====================================
+# TRAIN ML MODEL (PROJECT 2)
+# =====================================
+
+iris = load_iris()
+
+X = iris.data
+y = iris.target
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+
+model = DecisionTreeClassifier()
+
+model.fit(X_train, y_train)
+
+predictions = model.predict(X_test)
+
+accuracy = accuracy_score(y_test, predictions)
+
+# =====================================
+# CHATBOT (PROJECT 1)
+# =====================================
+
+print("=" * 50)
+print("🤖 DECODE AI ASSISTANT")
+print("=" * 50)
+
+print("Model Accuracy:", round(accuracy * 100, 2), "%")
+print("\nType 'help' to see commands.")
+
+while True:
+
+    user = input("\nYou: ").lower().strip()
+
+    # Greetings
+
+    if user in ["hello", "hi", "hey"]:
+
+        print("Bot: Hello! Nice to meet you.")
+
+    # Help
+
+    elif user == "help":
+
+        print("""
+Available Commands
+
+hello
+hi
+hey
+
+what is ai
+
+classify flower
+
+accuracy
+
+bye
+""")
+
+    # AI Question
+
+    elif user == "what is ai":
+
+        print("Bot: AI stands for Artificial Intelligence.")
+
+    # Show Model Accuracy
+
+    elif user == "accuracy":
+
+        print(
+            f"Bot: Current Model Accuracy = {round(accuracy * 100, 2)}%"
+        )
+
+    # ML Classification
+
+    elif user == "classify flower":
+
+        print("\nEnter Flower Measurements")
+
+        sepal_length = float(
+            input("Sepal Length: ")
+        )
+
+        sepal_width = float(
+            input("Sepal Width: ")
+        )
+
+        petal_length = float(
+            input("Petal Length: ")
+        )
+
+        petal_width = float(
+            input("Petal Width: ")
+        )
+
+        sample = [[
+            sepal_length,
+            sepal_width,
+            petal_length,
+            petal_width
+        ]]
+
+        prediction = model.predict(sample)
+
+        flower = iris.target_names[prediction][0]
+
+        print(
+            f"\nBot: Predicted Flower = {flower}"
+        )
+
+    # Exit
+
+    elif user == "bye":
+
+        print("Bot: Goodbye!")
+        break
+
+    # Unknown Input
+
+    else:
+
+        print(
+            "Bot: Sorry, I don't understand. Type HELP."
+        )
